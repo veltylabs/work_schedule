@@ -14,7 +14,7 @@ require webtyp.com/json v0.5.40 // indirect
 
 require (
 	webtyp.com/crud v0.0.34
-	webtyp.com/view v0.6.117
+	webtyp.com/view v0.6.118
 )
 
 require (
