@@ -6,14 +6,14 @@ require (
 	webtyp.com/fmt v1.0.4
 	webtyp.com/model v0.2.30
 	webtyp.com/orm v0.12.45
-	webtyp.com/router v0.5.16
+	webtyp.com/router v0.5.17
 	webtyp.com/storage v0.2.9
 )
 
 require webtyp.com/json v0.5.40 // indirect
 
 require (
-	webtyp.com/crud v0.0.27
+	webtyp.com/crud v0.0.28
 	webtyp.com/view v0.6.107
 )
 
