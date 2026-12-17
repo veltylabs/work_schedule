@@ -1,5 +1,3 @@
-//go:build wasm
-
 package seed
 
 import (
@@ -35,12 +33,12 @@ func Demo() (view.Demo, error) {
 	return view.Demo{
 		Label:    "work_schedule",
 		Timezone: "America/Santiago",
-		ActingAs: "u1",
+		Cases:    []view.DemoCase{{ActingAs: "u1"}},
 		Modules:  []crud.Module{mod},
 		Screens: func(d view.BrowserDeps) []view.Screen {
 			return []view.Screen{{
 				ID:         "work_schedule",
-				Label:      "Horario",
+				Label:      "Work schedule",
 				Icon:       "schedule",
 				Permission: model.ResourceOf(&workschedule.WorkScheduleModel),
 				Presenter:  workschedule.NewView(d.Caller, 1),

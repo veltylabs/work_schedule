@@ -3,16 +3,13 @@
 package tests
 
 import (
-	"github.com/veltylabs/work_schedule/seed"
 	"testing"
+
+	"github.com/veltylabs/work_schedule/seed"
+	"webtyp.com/layout/app/demotest"
 )
 
-func TestDemo_Valid(t *testing.T) {
-	d, err := seed.Demo()
-	if err != nil {
-		t.Fatalf("seed.Demo() returned err: %v", err)
-	}
-	if err := d.Validate(); err != nil {
-		t.Fatalf("d.Validate() failed: %v", err)
-	}
+// Cada caso de la demo abre y muestra sus pantallas en el navegador.
+func TestDemo_EveryCaseOpens(t *testing.T) {
+	demotest.EveryCase(t, seed.Demo)
 }

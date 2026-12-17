@@ -12,4 +12,4 @@
 | [TestWorkSchedule_NoWriteOperations](../tests/work_schedule_test.go) | `work_schedule.create` no existe: «unknown operation» |
 | [TestMount_MatchesDefinition](../tests/work_schedule_test.go) | `crud.Mount` acepta la definición del módulo |
 | [TestItemsDeclaredOnFields](../tests/work_schedule_test.go) | `ScheduleEntry.Item()` arma etiqueta, descripción e id desde los campos |
-| [TestDemo_Valid](../tests/demo_test.go) | `seed.Demo()` es válida y trae al menos una pantalla (destino wasm) |
+| [TestDemo_EveryCaseOpens](../tests/demo_test.go) | Cada caso de la demo abre y muestra sus pantallas en el navegador |

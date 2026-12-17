@@ -61,10 +61,10 @@ defaults above:
 
 - **No schema migration, ever.** `New()` must **never** call `ddl.Sync` (the
   removed `orm.DB.CreateTable` also does not exist; use `ddl.DB.Sync` in modules that own their schema) for `Staff`/`WorkCalendar`. The schema belongs to someone else; this
-  module only issues `ReadOneX`/`ReadAllX` queries against it. Do not "fix" this by adding a
+  module only reads with `qb.ReadOne()` / `qb.ReadList(&list)` against it. Do not "fix" this by adding a
   migration call — that would be a regression, not an improvement, for this specific module.
 - **No `model.IDGenerator`.** The module never constructs a row for `Staff`/`WorkCalendar` (both are
-  read via `ReadOneX`/`ReadAllX` only) and none of its transport-only structs (`GetWorkScheduleArgs`,
+  read via `qb.ReadOne()` / `qb.ReadList(&list)` only) and none of its transport-only structs (`GetWorkScheduleArgs`,
   `ScheduleEntry`, `StaffResponse`) are persisted either. `Deps` carries no `IDs` field; do not add
   one speculatively.
 - **`view.Presenter` — SOLO lista read-only (`NewView`).** `get_work_schedule`

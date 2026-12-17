@@ -12,11 +12,12 @@ import (
 type scheduleLister struct {
 	caller  router.Caller
 	staffId int64
+	records *view.Records // las filas de esta lista, compartidas con quien la dibuja
 }
 
 func (l *scheduleLister) Page() view.Page { return view.Page{First: view.All} }
 
-func (l *scheduleLister) Records() *view.Records { return nil }
+func (l *scheduleLister) Records() *view.Records { return l.records }
 
 func (l *scheduleLister) List(_ crud.ReadArgs, done func([]view.Record, error)) {
 	var list WorkScheduleList
@@ -42,6 +43,6 @@ func (l *scheduleLister) List(_ crud.ReadArgs, done func([]view.Record, error)) 
 //
 // Ejemplo: p := workschedule.NewView(caller, 1)
 func NewView(caller router.Caller, staffId int64) view.Presenter {
-	return view.New(&scheduleLister{caller: caller, staffId: staffId}, &ScheduleEntry{},
+	return view.New(&scheduleLister{caller: caller, staffId: staffId, records: view.NewRecords()}, &ScheduleEntry{},
 		view.WithTitle("Horario (sistema legado)"))
 }

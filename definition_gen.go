@@ -3,28 +3,27 @@
 package workschedule
 
 import (
+	"webtyp.com/model"
 	"webtyp.com/crud"
 	"webtyp.com/fmt"
-	"webtyp.com/model"
-	"webtyp.com/orm"
 )
 
 type Staff struct {
-	Id           int64
-	Name         string
-	Role         string
-	Email        string
+	Id int64
+	Name string
+	Role string
+	Email string
 	PasswordHash string
 }
 
 func (m *Staff) ModelName() string { return "staff" }
 
 var _schemaStaff = []model.Field{
-	{Name: "id", Type: model.Int(), DB: &model.FieldDB{PK: true}},
-	{Name: "name", Type: model.Text(), NotNull: true},
-	{Name: "role", Type: model.Text(), NotNull: true},
-	{Name: "email", Type: model.Text(), DB: &model.FieldDB{Unique: true}},
-}
+		{Name: "id", Type: model.Int(), DB: &model.FieldDB{PK: true}},
+		{Name: "name", Type: model.Text(), NotNull: true},
+		{Name: "role", Type: model.Text(), NotNull: true},
+		{Name: "email", Type: model.Text(), DB: &model.FieldDB{Unique: true}},
+	}
 
 func (m *Staff) Schema() []model.Field { return _schemaStaff }
 
@@ -40,26 +39,18 @@ func (m *Staff) EncodeFields(w model.FieldWriter) {
 }
 
 func (m *Staff) DecodeFields(r model.FieldReader) {
-	if v, ok := r.Int("id"); ok {
-		m.Id = v
-	}
-	if v, ok := r.String("name"); ok {
-		m.Name = v
-	}
-	if v, ok := r.String("role"); ok {
-		m.Role = v
-	}
-	if v, ok := r.String("email"); ok {
-		m.Email = v
-	}
+	if v, ok := r.Int("id"); ok { m.Id = v }
+	if v, ok := r.String("name"); ok { m.Name = v }
+	if v, ok := r.String("role"); ok { m.Role = v }
+	if v, ok := r.String("email"); ok { m.Email = v }
 }
 
 type StaffList []*Staff
 
-func (s *StaffList) Len() int                         { return len(*s) }
-func (s *StaffList) At(i int) model.Fielder           { return (*s)[i] }
-func (s *StaffList) Append() model.Fielder            { v := &Staff{}; *s = append(*s, v); return v }
-func (s *StaffList) IsNil() bool                      { return s == nil }
+func (s *StaffList) Len() int             { return len(*s) }
+func (s *StaffList) At(i int) model.Fielder { return (*s)[i] }
+func (s *StaffList) Append() model.Fielder  { v := &Staff{}; *s = append(*s, v); return v }
+func (s *StaffList) IsNil() bool          { return s == nil }
 func (s *StaffList) EncodeFields(_ model.FieldWriter) {}
 func (s *StaffList) DecodeFields(_ model.FieldReader) {}
 
@@ -71,52 +62,33 @@ func (*Staff) Allow() model.Action     { return StaffModel.Allow }
 func (*StaffList) Allow() model.Action { return StaffModel.Allow }
 
 var Staff_ = struct {
-	Id           string
-	Name         string
-	Role         string
-	Email        string
+	Id string
+	Name string
+	Role string
+	Email string
 	PasswordHash string
 }{
-	Id:           "id",
-	Name:         "name",
-	Role:         "role",
-	Email:        "email",
+	Id: "id",
+	Name: "name",
+	Role: "role",
+	Email: "email",
 	PasswordHash: "password_hash",
 }
 
-func ReadOneStaff(qb *orm.QB, model *Staff) (*Staff, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllStaff(qb *orm.QB) (StaffList, error) {
-	var results StaffList
-	err := qb.ReadAll(
-		func() model.Model { return &Staff{} },
-		func(m model.Model) { results = append(results, m.(*Staff)) },
-	)
-	return results, err
-}
-
 type WorkCalendar struct {
-	Id        int64
-	StaffId   int64
+	Id int64
+	StaffId int64
 	DayOfWeek int64
 	StartTime string
-	EndTime   string
-	IsActive  bool
+	EndTime string
+	IsActive bool
 }
 
 func (m *WorkCalendar) ModelName() string { return "workcalendar" }
 
 func (m *WorkCalendar) Schema() []model.Field { return WorkCalendarModel.Fields }
 
-func (m *WorkCalendar) Pointers() []any {
-	return []any{&m.Id, &m.StaffId, &m.DayOfWeek, &m.StartTime, &m.EndTime, &m.IsActive}
-}
+func (m *WorkCalendar) Pointers() []any { return []any{&m.Id, &m.StaffId, &m.DayOfWeek, &m.StartTime, &m.EndTime, &m.IsActive} }
 
 func (m *WorkCalendar) IsNil() bool { return m == nil }
 
@@ -130,32 +102,20 @@ func (m *WorkCalendar) EncodeFields(w model.FieldWriter) {
 }
 
 func (m *WorkCalendar) DecodeFields(r model.FieldReader) {
-	if v, ok := r.Int("id"); ok {
-		m.Id = v
-	}
-	if v, ok := r.Int("staff_id"); ok {
-		m.StaffId = v
-	}
-	if v, ok := r.Int("day_of_week"); ok {
-		m.DayOfWeek = v
-	}
-	if v, ok := r.String("start_time"); ok {
-		m.StartTime = v
-	}
-	if v, ok := r.String("end_time"); ok {
-		m.EndTime = v
-	}
-	if v, ok := r.Bool("is_active"); ok {
-		m.IsActive = v
-	}
+	if v, ok := r.Int("id"); ok { m.Id = v }
+	if v, ok := r.Int("staff_id"); ok { m.StaffId = v }
+	if v, ok := r.Int("day_of_week"); ok { m.DayOfWeek = v }
+	if v, ok := r.String("start_time"); ok { m.StartTime = v }
+	if v, ok := r.String("end_time"); ok { m.EndTime = v }
+	if v, ok := r.Bool("is_active"); ok { m.IsActive = v }
 }
 
 type WorkCalendarList []*WorkCalendar
 
-func (s *WorkCalendarList) Len() int                         { return len(*s) }
-func (s *WorkCalendarList) At(i int) model.Fielder           { return (*s)[i] }
-func (s *WorkCalendarList) Append() model.Fielder            { v := &WorkCalendar{}; *s = append(*s, v); return v }
-func (s *WorkCalendarList) IsNil() bool                      { return s == nil }
+func (s *WorkCalendarList) Len() int             { return len(*s) }
+func (s *WorkCalendarList) At(i int) model.Fielder { return (*s)[i] }
+func (s *WorkCalendarList) Append() model.Fielder  { v := &WorkCalendar{}; *s = append(*s, v); return v }
+func (s *WorkCalendarList) IsNil() bool          { return s == nil }
 func (s *WorkCalendarList) EncodeFields(_ model.FieldWriter) {}
 func (s *WorkCalendarList) DecodeFields(_ model.FieldReader) {}
 
@@ -167,53 +127,34 @@ func (*WorkCalendar) Allow() model.Action     { return WorkCalendarModel.Allow }
 func (*WorkCalendarList) Allow() model.Action { return WorkCalendarModel.Allow }
 
 var WorkCalendar_ = struct {
-	Id        string
-	StaffId   string
+	Id string
+	StaffId string
 	DayOfWeek string
 	StartTime string
-	EndTime   string
-	IsActive  string
+	EndTime string
+	IsActive string
 }{
-	Id:        "id",
-	StaffId:   "staff_id",
+	Id: "id",
+	StaffId: "staff_id",
 	DayOfWeek: "day_of_week",
 	StartTime: "start_time",
-	EndTime:   "end_time",
-	IsActive:  "is_active",
-}
-
-func ReadOneWorkCalendar(qb *orm.QB, model *WorkCalendar) (*WorkCalendar, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllWorkCalendar(qb *orm.QB) (WorkCalendarList, error) {
-	var results WorkCalendarList
-	err := qb.ReadAll(
-		func() model.Model { return &WorkCalendar{} },
-		func(m model.Model) { results = append(results, m.(*WorkCalendar)) },
-	)
-	return results, err
+	EndTime: "end_time",
+	IsActive: "is_active",
 }
 
 type ScheduleEntry struct {
-	Day      int64
-	DayName  string
+	Day int64
+	DayName string
 	IsActive bool
-	Start    string
-	End      string
+	Start string
+	End string
 }
 
 func (m *ScheduleEntry) ModelName() string { return "schedule_entry" }
 
 func (m *ScheduleEntry) Schema() []model.Field { return ScheduleEntryModel.Fields }
 
-func (m *ScheduleEntry) Pointers() []any {
-	return []any{&m.Day, &m.DayName, &m.IsActive, &m.Start, &m.End}
-}
+func (m *ScheduleEntry) Pointers() []any { return []any{&m.Day, &m.DayName, &m.IsActive, &m.Start, &m.End} }
 
 func (m *ScheduleEntry) IsNil() bool { return m == nil }
 
@@ -221,42 +162,24 @@ func (m *ScheduleEntry) EncodeFields(w model.FieldWriter) {
 	w.Int("day", m.Day)
 	w.String("day_name", m.DayName)
 	w.Bool("is_active", m.IsActive)
-	if m.Start != "" {
-		w.String("start", m.Start)
-	}
-	if m.End != "" {
-		w.String("end", m.End)
-	}
+	if m.Start != "" { w.String("start", m.Start) }
+	if m.End != "" { w.String("end", m.End) }
 }
 
 func (m *ScheduleEntry) DecodeFields(r model.FieldReader) {
-	if v, ok := r.Int("day"); ok {
-		m.Day = v
-	}
-	if v, ok := r.String("day_name"); ok {
-		m.DayName = v
-	}
-	if v, ok := r.Bool("is_active"); ok {
-		m.IsActive = v
-	}
-	if v, ok := r.String("start"); ok {
-		m.Start = v
-	}
-	if v, ok := r.String("end"); ok {
-		m.End = v
-	}
+	if v, ok := r.Int("day"); ok { m.Day = v }
+	if v, ok := r.String("day_name"); ok { m.DayName = v }
+	if v, ok := r.Bool("is_active"); ok { m.IsActive = v }
+	if v, ok := r.String("start"); ok { m.Start = v }
+	if v, ok := r.String("end"); ok { m.End = v }
 }
 
 type ScheduleEntryList []*ScheduleEntry
 
-func (s *ScheduleEntryList) Len() int               { return len(*s) }
+func (s *ScheduleEntryList) Len() int             { return len(*s) }
 func (s *ScheduleEntryList) At(i int) model.Fielder { return (*s)[i] }
-func (s *ScheduleEntryList) Append() model.Fielder {
-	v := &ScheduleEntry{}
-	*s = append(*s, v)
-	return v
-}
-func (s *ScheduleEntryList) IsNil() bool                      { return s == nil }
+func (s *ScheduleEntryList) Append() model.Fielder  { v := &ScheduleEntry{}; *s = append(*s, v); return v }
+func (s *ScheduleEntryList) IsNil() bool          { return s == nil }
 func (s *ScheduleEntryList) EncodeFields(_ model.FieldWriter) {}
 func (s *ScheduleEntryList) DecodeFields(_ model.FieldReader) {}
 
@@ -272,42 +195,25 @@ func (m *ScheduleEntry) Item() model.Item {
 }
 
 var ScheduleEntry_ = struct {
-	Day      string
-	DayName  string
+	Day string
+	DayName string
 	IsActive string
-	Start    string
-	End      string
+	Start string
+	End string
 }{
-	Day:      "day",
-	DayName:  "day_name",
+	Day: "day",
+	DayName: "day_name",
 	IsActive: "is_active",
-	Start:    "start",
-	End:      "end",
-}
-
-func ReadOneScheduleEntry(qb *orm.QB, model *ScheduleEntry) (*ScheduleEntry, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllScheduleEntry(qb *orm.QB) (ScheduleEntryList, error) {
-	var results ScheduleEntryList
-	err := qb.ReadAll(
-		func() model.Model { return &ScheduleEntry{} },
-		func(m model.Model) { results = append(results, m.(*ScheduleEntry)) },
-	)
-	return results, err
+	Start: "start",
+	End: "end",
 }
 
 type WorkSchedule struct {
-	StaffId   int64
-	Id        string
+	StaffId int64
+	Id string
 	StaffName string
 	StaffRole string
-	Schedule  []ScheduleEntry
+	Schedule []ScheduleEntry
 }
 
 func (m *WorkSchedule) ModelName() string { return "work_schedule" }
@@ -316,25 +222,15 @@ func (m *WorkSchedule) Wire() bool { return true }
 
 func (m *WorkSchedule) Schema() []model.Field { return WorkScheduleModel.Fields }
 
-func (m *WorkSchedule) Pointers() []any {
-	return []any{&m.StaffId, &m.Id, &m.StaffName, &m.StaffRole, &m.Schedule}
-}
+func (m *WorkSchedule) Pointers() []any { return []any{&m.StaffId, &m.Id, &m.StaffName, &m.StaffRole, &m.Schedule} }
 
 func (m *WorkSchedule) IsNil() bool { return m == nil }
 
 func (m *WorkSchedule) EncodeFields(w model.FieldWriter) {
-	if m.StaffId != 0 {
-		w.Int("staff_id", m.StaffId)
-	}
-	if m.Id != "" {
-		w.String("id", m.Id)
-	}
-	if m.StaffName != "" {
-		w.String("staff_name", m.StaffName)
-	}
-	if m.StaffRole != "" {
-		w.String("staff_role", m.StaffRole)
-	}
+	if m.StaffId != 0 { w.Int("staff_id", m.StaffId) }
+	if m.Id != "" { w.String("id", m.Id) }
+	if m.StaffName != "" { w.String("staff_name", m.StaffName) }
+	if m.StaffRole != "" { w.String("staff_role", m.StaffRole) }
 	if len(m.Schedule) != 0 {
 		{
 			arr := w.Array("schedule", len(m.Schedule))
@@ -346,18 +242,10 @@ func (m *WorkSchedule) EncodeFields(w model.FieldWriter) {
 }
 
 func (m *WorkSchedule) DecodeFields(r model.FieldReader) {
-	if v, ok := r.Int("staff_id"); ok {
-		m.StaffId = v
-	}
-	if v, ok := r.String("id"); ok {
-		m.Id = v
-	}
-	if v, ok := r.String("staff_name"); ok {
-		m.StaffName = v
-	}
-	if v, ok := r.String("staff_role"); ok {
-		m.StaffRole = v
-	}
+	if v, ok := r.Int("staff_id"); ok { m.StaffId = v }
+	if v, ok := r.String("id"); ok { m.Id = v }
+	if v, ok := r.String("staff_name"); ok { m.StaffName = v }
+	if v, ok := r.String("staff_role"); ok { m.StaffRole = v }
 	if arr, ok := r.Array("schedule"); ok {
 		n := arr.Len()
 		m.Schedule = make([]ScheduleEntry, n)
@@ -369,10 +257,10 @@ func (m *WorkSchedule) DecodeFields(r model.FieldReader) {
 
 type WorkScheduleList []*WorkSchedule
 
-func (s *WorkScheduleList) Len() int                         { return len(*s) }
-func (s *WorkScheduleList) At(i int) model.Fielder           { return (*s)[i] }
-func (s *WorkScheduleList) Append() model.Fielder            { v := &WorkSchedule{}; *s = append(*s, v); return v }
-func (s *WorkScheduleList) IsNil() bool                      { return s == nil }
+func (s *WorkScheduleList) Len() int             { return len(*s) }
+func (s *WorkScheduleList) At(i int) model.Fielder { return (*s)[i] }
+func (s *WorkScheduleList) Append() model.Fielder  { v := &WorkSchedule{}; *s = append(*s, v); return v }
+func (s *WorkScheduleList) IsNil() bool          { return s == nil }
 func (s *WorkScheduleList) EncodeFields(_ model.FieldWriter) {}
 func (s *WorkScheduleList) DecodeFields(_ model.FieldReader) {}
 

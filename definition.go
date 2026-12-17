@@ -51,7 +51,7 @@ var WorkScheduleModel = model.Definition{
 	Allow: model.Read,
 	Rules: model.Rules{Read: model.AddMyBusinessRule},
 	Fields: model.Fields{
-		{Name: FieldStaffId, Type: model.Int(), OmitEmpty: true}, // filtro: la persona cuyo horario se pide
+		{Name: "staff_id", Type: model.Int(), OmitEmpty: true}, // filtro: la persona cuyo horario se pide
 		{Name: "id", Type: model.Text(), OmitEmpty: true},
 		{Name: "staff_name", Type: model.Text(), OmitEmpty: true},
 		{Name: "staff_role", Type: model.Text(), OmitEmpty: true},

@@ -25,22 +25,19 @@ var dayNames = [7]string{"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday",
 // GetWorkSchedule devuelve el horario semanal del miembro del personal dado, o ErrStaffNotFound.
 func (m *Module) GetWorkSchedule(staffId int64) (*WorkSchedule, error) {
 	staffRow := &Staff{}
-	staffRow, err := ReadOneStaff(m.db.Query(staffRow).Where(Staff_.Id).Eq(staffId), staffRow)
+	err := m.db.Query(staffRow).Where(Staff_.Id).Eq(staffId).ReadOne()
 	if err != nil {
 		if orm.IsNotFound(err) {
 			return nil, ErrStaffNotFound
 		}
 		return nil, err
 	}
-	if staffRow == nil {
-		return nil, ErrStaffNotFound
-	}
 
-	calRows, err := ReadAllWorkCalendar(
-		m.db.Query(&WorkCalendar{}).
-			Where(WorkCalendar_.StaffId).Eq(staffId).
-			OrderBy(WorkCalendar_.DayOfWeek).Asc(),
-	)
+	var calRows WorkCalendarList
+	err = m.db.Query(&WorkCalendar{}).
+		Where(WorkCalendar_.StaffId).Eq(staffId).
+		OrderBy(WorkCalendar_.DayOfWeek).Asc().
+		ReadList(&calRows)
 	if err != nil {
 		return nil, err
 	}
