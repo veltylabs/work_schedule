@@ -3,14 +3,14 @@ module github.com/veltylabs/work_schedule
 go 1.27.4
 
 require (
-	webtyp.com/crud v0.0.50
+	webtyp.com/crud v0.0.51
 	webtyp.com/fmt v1.0.5
-	webtyp.com/layout v0.3.185
+	webtyp.com/layout v0.3.186
 	webtyp.com/model v0.2.35
-	webtyp.com/orm v0.12.73
-	webtyp.com/router v0.5.25
+	webtyp.com/orm v0.12.74
+	webtyp.com/router v0.5.26
 	webtyp.com/storage v0.2.14
-	webtyp.com/view v0.6.128
+	webtyp.com/view v0.6.129
 )
 
 require (
