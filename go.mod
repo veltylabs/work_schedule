@@ -3,14 +3,14 @@ module github.com/veltylabs/work_schedule
 go 1.27.4
 
 require (
-	webtyp.com/crud v0.0.56
+	webtyp.com/crud v0.0.57
 	webtyp.com/fmt v1.0.5
 	webtyp.com/layout v0.3.204
 	webtyp.com/model v0.2.37
-	webtyp.com/orm v0.12.79
+	webtyp.com/orm v0.12.80
 	webtyp.com/router v0.5.29
 	webtyp.com/storage v0.2.16
-	webtyp.com/view v0.6.137
+	webtyp.com/view v0.6.138
 )
 
 require (
@@ -23,10 +23,10 @@ require (
 	webtyp.com/country v0.0.6 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/ddl v0.0.68 // indirect
-	webtyp.com/definitioncheck v0.0.18 // indirect
+	webtyp.com/definitioncheck v0.0.19 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/dom v0.13.48 // indirect
-	webtyp.com/erd v0.0.87 // indirect
+	webtyp.com/erd v0.0.88 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.23 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
@@ -45,9 +45,9 @@ require (
 	webtyp.com/lang v0.1.25 // indirect
 	webtyp.com/media v0.0.59 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/preferences v0.0.36 // indirect
+	webtyp.com/preferences v0.0.37 // indirect
 	webtyp.com/print v0.0.7 // indirect
-	webtyp.com/rpc v0.2.65 // indirect
+	webtyp.com/rpc v0.2.66 // indirect
 	webtyp.com/securityevent v0.0.13 // indirect
 	webtyp.com/svg v0.3.56 // indirect
 	webtyp.com/time v0.6.9 // indirect
