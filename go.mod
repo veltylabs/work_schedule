@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	webtyp.com/crud v0.0.65
 	webtyp.com/fmt v1.0.6
-	webtyp.com/layout v0.3.214
+	webtyp.com/layout v0.3.215
 	webtyp.com/model v0.2.39
 	webtyp.com/orm v0.12.87
 	webtyp.com/router v0.5.31
@@ -23,10 +23,10 @@ require (
 	webtyp.com/country v0.0.10 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/ddl v0.0.69 // indirect
-	webtyp.com/definitioncheck v0.0.20 // indirect
+	webtyp.com/definitioncheck v0.0.21 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/dom v0.13.48 // indirect
-	webtyp.com/erd v0.0.97 // indirect
+	webtyp.com/erd v0.0.98 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.24 // indirect
 	webtyp.com/fetch v0.1.36 // indirect
