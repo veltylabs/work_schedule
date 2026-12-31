@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	webtyp.com/crud v0.1.3
 	webtyp.com/fmt v1.0.6
-	webtyp.com/layout v0.4.9
+	webtyp.com/layout v0.4.10
 	webtyp.com/model v0.3.2
 	webtyp.com/orm v0.13.1
 	webtyp.com/router v0.5.33
@@ -33,10 +33,10 @@ require (
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
-	webtyp.com/form v0.4.114 // indirect
+	webtyp.com/form v0.4.115 // indirect
 	webtyp.com/gamepad v0.0.6 // indirect
 	webtyp.com/html v0.0.45 // indirect
-	webtyp.com/icons v0.0.71 // indirect
+	webtyp.com/icons v0.0.72 // indirect
 	webtyp.com/image v0.1.43 // indirect
 	webtyp.com/input v0.2.25 // indirect
 	webtyp.com/js v0.1.15 // indirect
@@ -50,7 +50,7 @@ require (
 	webtyp.com/pwa v0.3.4 // indirect
 	webtyp.com/rpc v0.2.75 // indirect
 	webtyp.com/securityevent v0.0.17 // indirect
-	webtyp.com/svg v0.3.56 // indirect
+	webtyp.com/svg v0.3.57 // indirect
 	webtyp.com/time v0.7.1 // indirect
 	webtyp.com/unixid v0.3.10 // indirect
 	webtyp.com/widget v0.6.62 // indirect
