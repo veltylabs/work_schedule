@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	webtyp.com/crud v0.1.5
 	webtyp.com/fmt v1.0.6
-	webtyp.com/layout v0.4.10
+	webtyp.com/layout v0.4.11
 	webtyp.com/model v0.3.2
 	webtyp.com/orm v0.13.3
 	webtyp.com/router v0.5.34
