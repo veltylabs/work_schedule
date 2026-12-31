@@ -3,30 +3,30 @@ module github.com/veltylabs/work_schedule
 go 1.27.4
 
 require (
-	webtyp.com/crud v0.1.3
+	webtyp.com/crud v0.1.5
 	webtyp.com/fmt v1.0.6
 	webtyp.com/layout v0.4.10
 	webtyp.com/model v0.3.2
-	webtyp.com/orm v0.13.1
-	webtyp.com/router v0.5.33
-	webtyp.com/storage v0.3.0
-	webtyp.com/view v0.7.4
+	webtyp.com/orm v0.13.3
+	webtyp.com/router v0.5.34
+	webtyp.com/storage v0.3.1
+	webtyp.com/view v0.7.6
 )
 
 require (
 	webtyp.com/await v0.1.5 // indirect
-	webtyp.com/backoff v0.2.8 // indirect
+	webtyp.com/backoff v0.2.9 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/components v0.9.7 // indirect
 	webtyp.com/context v0.0.25 // indirect
-	webtyp.com/country v0.0.10 // indirect
+	webtyp.com/country v0.0.11 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
-	webtyp.com/ddl v0.0.70 // indirect
+	webtyp.com/ddl v0.0.71 // indirect
 	webtyp.com/definitioncheck v0.0.22 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/dom v0.13.49 // indirect
-	webtyp.com/erd v0.0.102 // indirect
+	webtyp.com/erd v0.0.104 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.25 // indirect
 	webtyp.com/fetch v0.1.36 // indirect
@@ -38,20 +38,20 @@ require (
 	webtyp.com/html v0.0.45 // indirect
 	webtyp.com/icons v0.0.72 // indirect
 	webtyp.com/image v0.1.43 // indirect
-	webtyp.com/input v0.2.25 // indirect
+	webtyp.com/input v0.2.27 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/jsvalue v0.1.30 // indirect
-	webtyp.com/lang v0.1.30 // indirect
+	webtyp.com/lang v0.1.31 // indirect
 	webtyp.com/media v0.0.68 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/preferences v0.0.46 // indirect
+	webtyp.com/preferences v0.0.48 // indirect
 	webtyp.com/print v0.0.7 // indirect
 	webtyp.com/pwa v0.3.4 // indirect
-	webtyp.com/rpc v0.2.75 // indirect
-	webtyp.com/securityevent v0.0.17 // indirect
+	webtyp.com/rpc v0.2.77 // indirect
+	webtyp.com/securityevent v0.0.18 // indirect
 	webtyp.com/svg v0.3.57 // indirect
-	webtyp.com/time v0.7.1 // indirect
-	webtyp.com/unixid v0.3.10 // indirect
+	webtyp.com/time v0.7.2 // indirect
+	webtyp.com/unixid v0.3.11 // indirect
 	webtyp.com/widget v0.6.62 // indirect
 )
